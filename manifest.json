@@ -1,11 +1,11 @@
 {
+  "id": "./",
   "name": "Mes Notes Vocales & Texte",
   "short_name": "Mes Notes",
-  "description": "Enregistrez vos notes texte et vocales en toute simplicité.",
+  "description": "Enregistrez et retrouvez facilement vos notes texte et vocales.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
   "background_color": "#f7f4eb",
   "theme_color": "#1e3a1e",
   "lang": "fr",
