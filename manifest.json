@@ -1,0 +1,32 @@
+{
+  "name": "Mes Notes Vocales & Texte",
+  "short_name": "Mes Notes",
+  "description": "Enregistrez vos notes texte et vocales en toute simplicité.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7f4eb",
+  "theme_color": "#1e3a1e",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "./logo-debarras-09.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./logo-debarras-09.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./logo-debarras-09.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
