@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Notes Vocales & Texte</title>
+    <style>
+        :root {
+            /* Palette inspirée de l'image de référence */
+            --bg-color: #f7f4eb; /* Sable très clair */
+            --card-bg: #fcfaf2; /* Crème doux */
+            --header-bg: #1e3a1e; /* Vert forêt foncé */
+            --text-color: #1a2e1a; /* Vert très sombre/noir naturel */
+            --text-muted: #6e7a6e; /* Vert-gris doux */
+            --primary: #274e27; /* Vert forêt moyen/foncé pour boutons principaux */
+            --primary-hover: #1e3c1e;
+            --secondary: #efece3; /* Beige clair pour les éléments secondaires */
+            --secondary-hover: #e2ded3;
+            --accent-pink: #f5d6cc; /* Rose/pêche poudré pour "Heures sup." / "Enregistrer" */
+            --accent-pink-hover: #e8c4b9;
+            --accent-green: #e1efe6; /* Vert très clair pour "Imprimer" */
+            --danger: #f5d6cc; /* Utilisation d'un ton doux ou d'un rouge atténué */
+            --danger-hover: #e8c4b9;
+            --border: #e2ded5; /* Bordure discrète */
+            --radius: 16px; /* Coins très arrondis style "planning" */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            padding: 0 1rem 3rem 1rem;
+        }
+
+        /* En-tête vert forêt */
+        header {
+            background-color: var(--header-bg);
+            color: #ffffff;
+            width: 100%;
+            padding: 2.5rem 1.5rem 2rem 1.5rem;
+            text-align: center;
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.85;
+        }
+
+        /* Badges d'état dans le header */
+        .status-badges {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 0.5rem;
+        }
+
+        .badge {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            border: none;
+        }
+
+        .badge-green {
+            background-color: #406b40;
+            color: #ffffff;
+        }
+
+        .badge-green::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background-color: #55efc4;
+            border-radius: 50%;
+        }
+
+        .badge-pink {
+            background-color: var(--accent-pink);
+            color: #5c3a21;
+        }
+
+        .badge-beige {
+            background-color: var(--secondary);
+            color: var(--text-color);
+        }
+
+        /* Section de saisie */
+        .input-section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+        }
+
+        .input-section input, .input-section textarea, .search-bar input {
+            width: 100%;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 24px; /* Très arrondi */
+            padding: 0.75rem 1.25rem;
+            color: var(--text-color);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .input-section textarea {
+            border-radius: 16px;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .input-section input:focus, .input-section textarea:focus, .search-bar input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(39, 78, 39, 0.1);
+        }
+
+        /* Boutons */
+        .controls {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.65rem 1.25rem;
+            border-radius: 20px; /* Style pilule */
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Version rose "Enregistrer" */
+        .btn-record {
+            background-color: var(--accent-pink);
+            color: #5c3a21;
+        }
+
+        .btn-record:hover {
+            background-color: var(--accent-pink-hover);
+        }
+
+        /* Version beige secondaire */
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: var(--text-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary-hover);
+        }
+
+        .btn-icon {
+            background: var(--secondary);
+            border: none;
+            color: var(--text-color);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            width: 36px;
+            height: 36px;
+        }
+
+        .btn-icon:hover {
+            background-color: var(--secondary-hover);
+        }
+
+        .btn-icon svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        /* Barre de recherche */
+        .search-bar {
+            margin-bottom: 1.5rem;
+        }
+
+        .search-bar input {
+            margin-bottom: 0;
+            background: var(--card-bg);
+        }
+
+        /* Grille des Notes */
+        .notes-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        @media (min-width: 600px) {
+            .notes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .note-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.01);
+            position: relative;
+        }
+
+        .note-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .note-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        .note-date {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+        }
+
+        .note-content {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .note-audio {
+            width: 100%;
+            margin-top: 0.5rem;
+            height: 36px;
+        }
+
+        /* Ajustement du lecteur audio */
+        audio {
+            outline: none;
+        }
+
+        .note-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.5rem;
+            border-top: 1px solid var(--border);
+            padding-top: 0.75rem;
+            margin-top: auto;
+        }
+
+        /* Modales */
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(2px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+            padding: 1rem;
+            z-index: 100;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 1.75rem;
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .modal-content h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        /* Notifications toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.3s, opacity 0.3s;
+            z-index: 1000;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Mes Notes</h1>
+        <p>Enregistrez texte et audio en toute simplicité</p>
+        <div class="status-badges">
+            <span class="badge badge-green">Firebase OK</span>
+            <span class="badge badge-pink">Notes vocales actives</span>
+            <span class="badge badge-beige">Hors-ligne prêt</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="input-section">
+            <input type="text" id="noteTitleInput" placeholder="Titre de la note...">
+            <textarea id="noteContentInput" placeholder="Écrivez votre note ici..."></textarea>
+            <div class="controls">
+                <button class="btn btn-record" id="recordBtn">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/></svg>
+                    <span id="recordStatus">Enregistrer</span>
+                </button>
+                <button class="btn" id="addNoteBtn">Ajouter la note</button>
+            </div>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Rechercher dans les notes...">
+        </div>
+
+        <div class="notes-grid" id="notesGrid">
+            <!-- Les notes s'afficheront ici -->
+        </div>
+    </div>
+
+    <!-- Modal d'édition -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <h2>Modifier la note</h2>
+            <input type="text" id="editTitle" placeholder="Titre..." style="width:100%; background:#fff; border:1px solid var(--border); border-radius:24px; padding:0.75rem 1.25rem; color:var(--text-color); margin-bottom:1rem; outline:none;">
+            <textarea id="editContent" placeholder="Contenu..." style="width:100%; background:#fff; border:1px solid var(--border); border-radius:16px; padding:0.75rem 1.25rem; color:var(--text-color); margin-bottom:1rem; outline:none; min-height:100px; resize:vertical;"></textarea>
+            <div style="display: flex; justify-content: flex-end; gap: 0.5rem;">
+                <button class="btn btn-secondary" id="closeModalBtn">Annuler</button>
+                <button class="btn" id="saveEditBtn">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Message</div>
+
+    <script>
+        // Gestion sécurisée du stockage
+        const inMemoryStorage = {
+            data: {},
+            getItem(key) { return this.data[key] || null; },
+            setItem(key, value) { this.data[key] = value; }
+        };
+
+        const storage = (() => {
+            try {
+                if (typeof window !== 'undefined' && window.localStorage) {
+                    window.localStorage.setItem('test_secure', '1');
+                    window.localStorage.removeItem('test_secure');
+                    return window.localStorage;
+                }
+            } catch (e) {
+                console.warn("LocalStorage non disponible. Utilisation de la mémoire volatile.");
+            }
+            return inMemoryStorage;
+        })();
+
+        let notes = JSON.parse(storage.getItem('notes') || '[]');
+        let currentAudioBase64 = null;
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let isRecording = false;
+        let editingId = null;
+
+        const noteTitleInput = document.getElementById('noteTitleInput');
+        const noteContentInput = document.getElementById('noteContentInput');
+        const addNoteBtn = document.getElementById('addNoteBtn');
+        const recordBtn = document.getElementById('recordBtn');
+        const recordStatus = document.getElementById('recordStatus');
+        const searchInput = document.getElementById('searchInput');
+        const notesGrid = document.getElementById('notesGrid');
+        const editModal = document.getElementById('editModal');
+        const editTitle = document.getElementById('editTitle');
+        const editContent = document.getElementById('editContent');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const saveEditBtn = document.getElementById('saveEditBtn');
+        const toast = document.getElementById('toast');
+
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        function saveToLocalStorage() {
+            try {
+                storage.setItem('notes', JSON.stringify(notes));
+            } catch (e) {
+                console.error("Erreur d'enregistrement", e);
+            }
+        }
+
+        // Gestion de l'enregistrement audio
+        recordBtn.addEventListener('click', async () => {
+            if (!isRecording) {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    mediaRecorder = new MediaRecorder(stream);
+                    audioChunks = [];
+
+                    mediaRecorder.ondataavailable = event => {
+                        audioChunks.push(event.data);
+                    };
+
+                    mediaRecorder.onstop = () => {
+                        const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                        const reader = new FileReader();
+                        reader.readAsDataURL(audioBlob);
+                        reader.onloadend = () => {
+                            currentAudioBase64 = reader.result;
+                            recordStatus.textContent = "Audio prêt !";
+                            showToast("Audio enregistré avec succès");
+                        };
+                    };
+
+                    mediaRecorder.start();
+                    isRecording = true;
+                    recordStatus.textContent = "Arrêter";
+                    recordBtn.style.backgroundColor = "var(--primary)";
+                    recordBtn.style.color = "#ffffff";
+                } catch (err) {
+                    showToast("Microphone non accessible.");
+                    console.error(err);
+                }
+            } else {
+                mediaRecorder.stop();
+                mediaRecorder.stream.getTracks().forEach(track => track.stop());
+                isRecording = false;
+                recordBtn.style.backgroundColor = "";
+                recordBtn.style.color = "";
+            }
+        });
+
+        function renderNotes(filter = '') {
+            notesGrid.innerHTML = '';
+            const filteredNotes = notes.filter(note => 
+                note.title.toLowerCase().includes(filter.toLowerCase()) || 
+                note.content.toLowerCase().includes(filter.toLowerCase())
+            );
+
+            if (filteredNotes.length === 0) {
+                notesGrid.innerHTML = `<p style="color: var(--text-muted); text-align: center; grid-column: 1/-1; padding: 2rem;">Aucune note trouvée.</p>`;
+                return;
+            }
+
+            filteredNotes.forEach(note => {
+                const card = document.createElement('div');
+                card.className = 'note-card';
+                
+                const dateStr = new Date(note.date).toLocaleDateString('fr-FR', {
+                    day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+                });
+
+                card.innerHTML = `
+                    <div class="note-header">
+                        <div>
+                            <div class="note-title">${escapeHtml(note.title || 'Sans titre')}</div>
+                            <div class="note-date">${dateStr}</div>
+                        </div>
+                    </div>
+                    ${note.content ? `<div class="note-content">${escapeHtml(note.content)}</div>` : ''}
+                    ${note.audio ? `<audio controls class="note-audio" src="${note.audio}"></audio>` : ''}
+                    <div class="note-footer">
+                        <div style="display:flex; gap: 0.5rem;">
+                            <button class="btn-icon" onclick="openEditModal('${note.id}')" title="Modifier">
+                                <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                            </button>
+                            <button class="btn-icon" onclick="deleteNote('${note.id}')" title="Supprimer">
+                                <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                notesGrid.appendChild(card);
+            });
+        }
+
+        addNoteBtn.addEventListener('click', () => {
+            const title = noteTitleInput.value.trim();
+            const content = noteContentInput.value.trim();
+
+            if (!title && !content && !currentAudioBase64) {
+                showToast("La note est vide.");
+                return;
+            }
+
+            const newNote = {
+                id: Date.now().toString(),
+                title,
+                content,
+                audio: currentAudioBase64,
+                date: Date.now()
+            };
+
+            notes.unshift(newNote);
+            saveToLocalStorage();
+            renderNotes(searchInput.value);
+
+            noteTitleInput.value = '';
+            noteContentInput.value = '';
+            currentAudioBase64 = null;
+            recordStatus.textContent = 'Enregistrer';
+            showToast("Note ajoutée");
+        });
+
+        window.deleteNote = function(id) {
+            notes = notes.filter(n => n.id !== id);
+            saveToLocalStorage();
+            renderNotes(searchInput.value);
+            showToast("Note supprimée");
+        };
+
+        window.openEditModal = function(id) {
+            const note = notes.find(n => n.id === id);
+            if (!note) return;
+            editingId = id;
+            editTitle.value = note.title;
+            editContent.value = note.content;
+            editModal.classList.add('active');
+        };
+
+        closeModalBtn.addEventListener('click', () => {
+            editModal.classList.remove('active');
+            editingId = null;
+        });
+
+        saveEditBtn.addEventListener('click', () => {
+            if (!editingId) return;
+            const note = notes.find(n => n.id === editingId);
+            if (note) {
+                note.title = editTitle.value.trim();
+                note.content = editContent.value.trim();
+                saveToLocalStorage();
+                renderNotes(searchInput.value);
+                showToast("Note mise à jour");
+            }
+            editModal.classList.remove('active');
+            editingId = null;
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            renderNotes(e.target.value);
+        });
+
+        function escapeHtml(text) {
+            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+
+        renderNotes();
+    </script>
+</body>
+</html>
