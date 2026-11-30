@@ -16,13 +16,13 @@
             --primary-hover: #1e3c1e;
             --secondary: #efece3; /* Beige clair pour les éléments secondaires */
             --secondary-hover: #e2ded3;
-            --accent-pink: #f5d6cc; /* Rose/pêche poudré pour "Heures sup." / "Enregistrer" */
+            --accent-pink: #f5d6cc; /* Rose/pêche poudré */
             --accent-pink-hover: #e8c4b9;
-            --accent-green: #e1efe6; /* Vert très clair pour "Imprimer" */
-            --danger: #f5d6cc; /* Utilisation d'un ton doux ou d'un rouge atténué */
+            --accent-green: #e1efe6; /* Vert très clair */
+            --danger: #f5d6cc;
             --danger-hover: #e8c4b9;
             --border: #e2ded5; /* Bordure discrète */
-            --radius: 16px; /* Coins très arrondis style "planning" */
+            --radius: 16px; /* Coins très arrondis */
         }
 
         * {
@@ -53,7 +53,7 @@
             background-color: var(--header-bg);
             color: #ffffff;
             width: 100%;
-            padding: 2.5rem 1.5rem 2rem 1.5rem;
+            padding: 2rem 1.5rem;
             text-align: center;
             border-bottom-left-radius: 24px;
             border-bottom-right-radius: 24px;
@@ -65,14 +65,51 @@
             gap: 0.75rem;
         }
 
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        /* Logo circulaire dans l'en-tête */
+        .header-logo {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background-color: var(--card-bg);
+            color: var(--header-bg);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .header-titles {
+            text-align: left;
+        }
+
         header h1 {
             font-size: 1.8rem;
             font-weight: 700;
+            line-height: 1.15;
         }
 
         header p {
             font-size: 0.95rem;
             opacity: 0.85;
+            margin-top: 0.2rem;
         }
 
         /* Badges d'état dans le header */
@@ -81,7 +118,7 @@
             gap: 0.5rem;
             flex-wrap: wrap;
             justify-content: center;
-            margin-top: 0.5rem;
+            margin-top: 0.35rem;
         }
 
         .badge {
@@ -133,7 +170,7 @@
             width: 100%;
             background: #ffffff;
             border: 1px solid var(--border);
-            border-radius: 24px; /* Très arrondi */
+            border-radius: 24px;
             padding: 0.75rem 1.25rem;
             color: var(--text-color);
             font-size: 0.95rem;
@@ -167,7 +204,7 @@
             color: white;
             border: none;
             padding: 0.65rem 1.25rem;
-            border-radius: 20px; /* Style pilule */
+            border-radius: 20px;
             font-weight: 600;
             font-size: 0.9rem;
             cursor: pointer;
@@ -181,7 +218,6 @@
             background-color: var(--primary-hover);
         }
 
-        /* Version rose "Enregistrer" */
         .btn-record {
             background-color: var(--accent-pink);
             color: #5c3a21;
@@ -191,7 +227,6 @@
             background-color: var(--accent-pink-hover);
         }
 
-        /* Version beige secondaire */
         .btn-secondary {
             background-color: var(--secondary);
             color: var(--text-color);
@@ -294,7 +329,6 @@
             height: 36px;
         }
 
-        /* Ajustement du lecteur audio */
         audio {
             outline: none;
         }
@@ -370,8 +404,15 @@
 <body>
 
     <header>
-        <h1>Mes Notes</h1>
-        <p>Enregistrez texte et audio en toute simplicité</p>
+        <div class="header-top">
+            <div class="header-logo" aria-label="Logo de l'application">
+                <img src="./logo-debarras-09.png" alt="Logo" class="header-logo-img">
+            </div>
+            <div class="header-titles">
+                <h1>Mes Notes</h1>
+                <p>Enregistrez texte et audio en toute simplicité</p>
+            </div>
+        </div>
         <div class="status-badges">
             <span class="badge badge-green">Firebase OK</span>
             <span class="badge badge-pink">Notes vocales actives</span>
@@ -417,7 +458,6 @@
     <div class="toast" id="toast">Message</div>
 
     <script>
-        // Gestion sécurisée du stockage
         const inMemoryStorage = {
             data: {},
             getItem(key) { return this.data[key] || null; },
@@ -474,7 +514,6 @@
             }
         }
 
-        // Gestion de l'enregistrement audio
         recordBtn.addEventListener('click', async () => {
             if (!isRecording) {
                 try {
